@@ -1,13 +1,11 @@
 
-import { TransitionLink } from "@/components/transitions/TransitionLink";
-
 import Particles from "@/components/ui/background/Particles";
 
 import TextHero from "@/components/ui/text/TextHero";
 import TextMorph from "@/components/ui/text/TextMorph";
 
 import MenuButton from "@/components/ui/Menu";
-import FancyButton from "@/components/ui/button/FancyButton";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 
 
 export default function Hero() {
@@ -41,14 +39,8 @@ export default function Hero() {
           />
         </div>
 
-        <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 pt-6 text-center sm:px-10 sm:pt-8">
-          <div className="flex flex-col items-start gap-4 text-left">
-            <TransitionLink href="/contact">
-              <FancyButton>
-                Contact Me
-              </FancyButton>
-            </TransitionLink>
-          </div>
+        <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-end gap-4 px-4 pt-6 text-center sm:px-10 sm:pt-8">
+          <ThemeToggle />
           <MenuButton />
         </header>
 

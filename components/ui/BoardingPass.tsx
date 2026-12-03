@@ -41,6 +41,7 @@ export interface BoardingPassProps {
   /** Leave out to watch a demo flight get a gate change and a delay. */
   flight?: Flight;
   className?: string;
+  cardClassName?: string;
 }
 
 const BASE: Flight = {
@@ -84,25 +85,6 @@ const DEMO: Flight[] = [
     note: "Group 2 is boarding now",
   },
 ];
-
-const STATUS: Record<FlightStatus, { label: string; tone: string }> = {
-  "on-time": {
-    label: "On time",
-    tone: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
-  },
-  "gate-change": {
-    label: "Gate change",
-    tone: "bg-orange-50 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400",
-  },
-  delayed: {
-    label: "Delayed",
-    tone: "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400",
-  },
-  boarding: {
-    label: "Boarding",
-    tone: "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-400",
-  },
-};
 
 /** Remembers the value before the last change, so it can sit struck under the new one. */
 function usePrevious(value: string) {
@@ -182,11 +164,11 @@ function Field({
   const changed = previous !== value;
   return (
     <div className="min-w-0">
-      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{label}</p>
+      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-[11px]">{label}</p>
       <Flap
         className={cn(
           "font-semibold text-zinc-900 tabular-nums tracking-tight transition-colors duration-300 ease-out dark:text-zinc-50",
-          large ? "text-xl" : "text-base",
+          large ? "text-base sm:text-xl" : "text-base",
           changed && "text-orange-600 dark:text-orange-400"
         )}
         reduceMotion={reduceMotion}
@@ -250,7 +232,11 @@ function Barcode({ seed }: { seed: string }) {
  * only the characters that moved roll over, the new value turns orange, and
  * the old one stays underneath, struck through, so you can see what changed.
  */
-export default function BoardingPass({ flight, className }: BoardingPassProps) {
+export default function BoardingPass({
+  flight,
+  className,
+  cardClassName,
+}: BoardingPassProps) {
   const [step, setStep] = useState(0);
   const reduceMotion = Boolean(useReducedMotion());
   const current = flight ?? DEMO[step];
@@ -285,14 +271,16 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
     return () => observer.disconnect();
   }, []);
 
-  const status = STATUS[current.status];
   const fade = { duration: reduceMotion ? 0 : 0.22, ease: EASE_OUT };
   const notches = `radial-gradient(circle ${NOTCH}px at 0 ${tearY}px, #0000 97%, #000 100%), radial-gradient(circle ${NOTCH}px at 100% ${tearY}px, #0000 97%, #000 100%)`;
 
   return (
     <div className={cn("relative w-full max-w-sm", className)}>
       <div
-        className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"
+        className={cn(
+          "rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950",
+          cardClassName
+        )}
         ref={cardRef}
         style={{
           maskImage: notches,
@@ -301,7 +289,7 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
           WebkitMaskComposite: "source-in",
         }}
       >
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 font-medium text-sm text-zinc-900 dark:text-zinc-100">
               <span className="flex size-6 items-center justify-center rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
@@ -312,32 +300,14 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
                 {current.number}
               </span>
             </p>
-            <span
-              className={cn(
-                "relative inline-flex h-6 items-center overflow-hidden rounded-full px-2.5 font-medium text-[11px] transition-colors duration-300",
-                status.tone
-              )}
-            >
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.span
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  initial={{ opacity: 0, y: 8 }}
-                  key={status.label}
-                  transition={fade}
-                >
-                  {status.label}
-                </motion.span>
-              </AnimatePresence>
-            </span>
           </div>
 
-          <div className="mt-5 flex items-end justify-between gap-3">
+          <div className="mt-4 flex items-end justify-between gap-2 sm:mt-5 sm:gap-3">
             <div className="min-w-0">
-              <p className="font-semibold text-4xl text-zinc-900 tracking-tight dark:text-zinc-50">
+              <p               className="font-semibold text-3xl text-zinc-900 tracking-tight dark:text-zinc-50 sm:text-4xl">
                 {current.from.code}
               </p>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-xs">
                 {current.from.city} ·{" "}
                 <Flap
                   className={cn(
@@ -351,19 +321,19 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
                 />
               </p>
             </div>
-            <div className="mb-5 flex flex-1 items-center gap-1.5 text-zinc-300 dark:text-zinc-700">
+            <div className="mb-5 flex min-w-0 flex-1 items-center gap-1 text-zinc-300 dark:text-zinc-700 sm:gap-1.5">
               <span className="h-px flex-1 border-current border-t border-dashed" />
               <Plane
                 aria-hidden
-                className="size-3.5 rotate-45 text-zinc-400 dark:text-zinc-500"
+                className="size-3 rotate-45 text-zinc-400 dark:text-zinc-500 sm:size-3.5"
               />
               <span className="h-px flex-1 border-current border-t border-dashed" />
             </div>
             <div className="min-w-0 text-right">
-              <p className="font-semibold text-4xl text-zinc-900 tracking-tight dark:text-zinc-50">
+              <p               className="font-semibold text-3xl text-zinc-900 tracking-tight dark:text-zinc-50 sm:text-4xl">
                 {current.to.code}
               </p>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-xs">
                 <Flap
                   className={cn(
                     "tabular-nums transition-colors duration-300 ease-out",
@@ -379,7 +349,7 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-4 gap-3">
+          <div className="mt-4 grid grid-cols-4 gap-2 sm:mt-5 sm:gap-3">
             <Field
               label="Gate"
               large
@@ -410,7 +380,7 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
             />
           </div>
 
-          <div className="relative mt-2 h-4 text-xs">
+          <div className="relative mt-2 h-4 text-[11px] sm:text-xs">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.p
                 animate={{ opacity: 1, y: 0 }}
@@ -432,18 +402,18 @@ export default function BoardingPass({ flight, className }: BoardingPassProps) {
           <div className="border-zinc-200 border-t-2 border-dashed dark:border-zinc-800" />
         </div>
 
-        <div className="flex items-center gap-4 p-5">
+        <div className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
           <div className="min-w-0 flex-1">
             <Barcode seed={`${current.passenger}${current.number}`} />
           </div>
           <div className="shrink-0 text-right leading-tight">
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-[11px]">
               Passenger
             </p>
-            <p className="font-medium text-sm text-zinc-900 dark:text-zinc-100">
+            <p className="whitespace-nowrap font-medium text-xs text-zinc-900 dark:text-zinc-100 sm:text-sm">
               {current.passenger}
             </p>
-            <p className="mt-1 text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500">
+            <p className="mt-1 whitespace-nowrap text-[10px] text-zinc-400 tabular-nums dark:text-zinc-500 sm:text-[11px]">
               {current.date}
             </p>
           </div>

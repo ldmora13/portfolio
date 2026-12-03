@@ -3,6 +3,7 @@ import AboutScroll from "@/components/AboutScroll";
 import Stack from "@/components/Stack";
 import Experience from "@/components/Experience";
 import PersonalProjects from "@/components/PersonalProjects";
+import Contact from "@/components/Contact";
 
 
 export default function Home() {
@@ -26,6 +27,8 @@ export default function Home() {
       <section id="projects">
         <PersonalProjects />
       </section>
+
+      <Contact />
       
     </main>
   );
