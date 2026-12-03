@@ -13,7 +13,7 @@ const independentProjects = [
     company: 'Jerseys Colombia',
     role: 'Independent Full-Stack Developer',
     period: 'Apr 2025 - Dec 2025',
-    location: 'Colombia',
+    location: '',
     summary:
       'Designed and developed a full-stack e-commerce platform for sports jerseys, independently managing the entire development lifecycle, from database architecture and payment integrations to production deployment and technical SEO.',
     projects: [
@@ -58,7 +58,7 @@ const independentProjects = [
     company: 'Stack UI',
     role: 'Independent Frontend Developer',
     period: 'Sep 2026 - Present',
-    location: 'Colombia',
+    location: '',
 
     summary:
       'Building Stack UI, a curated discovery platform for frontend developers, bringing together UI libraries, reusable components, AI-powered development tools, design resources and open-source projects in one place.',
@@ -66,12 +66,12 @@ const independentProjects = [
     projects: [
       {
         id: 'stack-ui-platform',
-        name: 'Frontend Stack',
+        name: 'Stack UI',
         period: 'Sep 2026 - Present',
         status: 'In Development',
 
         description:
-          'A curated collection of components and design resources for developers and designers. Easily explore, customize, and integrate them into your projects.',
+          'A curated discovery platform for frontend developers, featuring a collection of UI libraries, reusable components, AI-powered development tools, design resources and open-source projects. ',
         technologies: [
           'Next.js',
           'React',
@@ -183,18 +183,6 @@ export default function PersonalProjects() {
       aria-labelledby="personal-projects-title"
       className="overflow-x-clip"
     >
-      <header className="mx-auto px-6 pb-10 pt-16 sm:px-10 sm:pb-14 sm:pt-24 bg-foreground text-background w-full border-b border-background/10">
-        <h2
-          id="personal-projects-title"
-          className="text-4xl font-black tracking-[-0.06em] sm:text-6xl"
-        >
-          Independent Projects
-        </h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-background/70 sm:text-lg">
-          Products built independently, from the first database table to production.
-        </p>
-      </header>
-
       <div
         ref={horizontalRef}
         aria-label="Personal project cards"

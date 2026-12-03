@@ -14,28 +14,28 @@ const navigationItems = [
     description: "[0]",
   },
   {
-    name: "Components",
-    href: "/components",
+    name: "About me",
+    href: "/#about",
     description: "[1]",
   },
   {
-    name: "Pricing",
-    href: "/pricing",
+    name: "Stack",
+    href: "/#stack",
     description: "[2]",
   },
   {
-    name: "How to use",
-    href: "/docs/quick-start",
+    name: "Experience",
+    href: "/#experience",
     description: "[3]",
   },
   {
-    name: "Account",
-    href: "/user",
+    name: "Projects",
+    href: "/#projects",
     description: "[4]",
   },
   {
-    name: "Login",
-    href: "/login",
+    name: "Contact",
+    href: "/contact",
     description: "[7]",
   },
 ];

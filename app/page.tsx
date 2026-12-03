@@ -10,10 +10,23 @@ export default function Home() {
   return (
     <main className="flex flex-col justify-center">
       <Hero />
-      <AboutScroll />
-      <Stack />
-      <Experience />
-      <PersonalProjects />
+
+      <section id="about">
+        <AboutScroll />
+      </section>
+
+      <section id="stack">
+        <Stack />
+      </section>
+
+      <section id="experience">
+        <Experience />
+      </section>
+
+      <section id="projects">
+        <PersonalProjects />
+      </section>
+      
     </main>
   );
 }
